@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Calculator Pro™ — Premium Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="calculator">
+    <div class="brand">Calculator</div>
+    <div class="display" id="display">0</div>
+    <div class="keys">
+      <button class="key key-clear" data-action="clear">C</button>
+      <button class="key key-op" data-action="operator" data-value="/">÷</button>
+      <button class="key key-op" data-action="operator" data-value="*">×</button>
+      <button class="key key-op" data-action="operator" data-value="-">−</button>
+
+      <button class="key" data-action="digit" data-value="7">7</button>
+      <button class="key" data-action="digit" data-value="8">8</button>
+      <button class="key" data-action="digit" data-value="9">9</button>
+      <button class="key key-op key-tall" data-action="operator" data-value="+">+</button>
+
+      <button class="key" data-action="digit" data-value="4">4</button>
+      <button class="key" data-action="digit" data-value="5">5</button>
+      <button class="key" data-action="digit" data-value="6">6</button>
+
+      <button class="key" data-action="digit" data-value="1">1</button>
+      <button class="key" data-action="digit" data-value="2">2</button>
+      <button class="key" data-action="digit" data-value="3">3</button>
+      <button class="key key-equals key-tall" data-action="equals">=</button>
+
+      <button class="key key-wide" data-action="digit" data-value="0">0</button>
+      <button class="key" data-action="decimal">.</button>
+    </div>
+  </main>
+
+  <!-- Choice modal -->
+  <div id="choice-modal" class="modal hidden">
+    <div class="choice-card">
+      <div class="choice-header">
+        <div class="choice-icon">⚡</div>
+        <h2>Unlock Your Result</h2>
+        <p>Your calculation is ready. Choose how to continue.</p>
+      </div>
+      <button class="choice-btn" id="choice-ad-btn">
+        <span class="choice-emoji">📺</span>
+        <span class="choice-text">
+          <span class="choice-title">Watch a short ad</span>
+          <span class="choice-sub">Free · 5 seconds</span>
+        </span>
+        <span class="choice-arrow">›</span>
+      </button>
+      <div class="choice-or">OR</div>
+      <button class="choice-btn choice-btn-paid" id="choice-pay-btn">
+        <span class="choice-emoji">💳</span>
+        <span class="choice-text">
+          <span class="choice-title">Pay <span id="choice-pay-amount">Rp 40.000</span></span>
+          <span class="choice-sub">Skip ads · Instant result</span>
+        </span>
+        <span class="choice-arrow">›</span>
+      </button>
+      <div class="choice-footer">By continuing you agree to absolutely nothing.</div>
+    </div>
+  </div>
+
+  <!-- Banner ad -->
+  <div id="banner-ad" class="banner-ad hidden" role="dialog" aria-label="Advertisement">
+    <button class="banner-close" id="banner-close" aria-label="Close ad">×</button>
+    <div class="banner-content">
+      <span class="banner-tag">AD</span>
+      <strong class="banner-headline" id="banner-headline">Hot singles in your area!</strong>
+      <p class="banner-body" id="banner-body">Click NOW before this offer expires!</p>
+      <button class="banner-cta">CLAIM</button>
+    </div>
+  </div>
+
+  <!-- Video ad modal -->
+  <div id="video-ad-modal" class="modal hidden">
+    <div class="video-ad">
+      <div class="video-frame">
+        <div class="video-fake-player">
+          <div class="video-title" id="video-title">YOU WON'T BELIEVE THIS ONE TRICK</div>
+          <div class="video-subtitle" id="video-subtitle">Doctors HATE him!</div>
+          <div class="video-play-pulse">▶</div>
+        </div>
+        <div class="video-overlay-tag">SPONSORED</div>
+      </div>
+      <button class="video-skip" id="video-skip" disabled>
+        <span id="video-skip-text">Skip Ad in 5</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Payment modal -->
+  <div id="payment-modal" class="modal hidden">
+    <div class="payment-card">
+      <div class="payment-header">
+        <span class="lock">🔒</span>
+        <span class="payment-title">Secure Checkout</span>
+        <span class="payment-badge">SSL</span>
+      </div>
+      <div class="payment-amount">
+        <span class="amount-label">Calculation Fee</span>
+        <span class="amount-value" id="payment-amount-value">Rp 40.000</span>
+      </div>
+      <form id="payment-form" class="payment-form" autocomplete="off">
+        <label>
+          Card Number
+          <input type="text" name="card" placeholder="4242 4242 4242 4242" maxlength="19" />
+        </label>
+        <div class="payment-row">
+          <label>
+            Expiry
+            <input type="text" name="expiry" placeholder="MM/YY" maxlength="5" />
+          </label>
+          <label>
+            CVV
+            <input type="text" name="cvv" placeholder="123" maxlength="3" />
+          </label>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" id="payment-subscribe" checked />
+          <span>Subscribe to Smart Calculator Pro™ for Rp 199.000/bulan (cancel anytime)</span>
+        </label>
+        <button type="submit" class="payment-submit" id="payment-submit">Pay Rp 40.000 &amp; Continue</button>
+        <div class="payment-brands">VISA · Mastercard · AMEX · Discover</div>
+        <div class="payment-status hidden" id="payment-status">Processing payment...</div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
